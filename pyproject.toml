@@ -8,7 +8,9 @@ version = "0.1.0"
 description = "Process-bigraph wrapper for KETCHUP kinetic parameter estimation"
 readme = "README.md"
 license = {text = "MIT"}
-requires-python = ">=3.10"
+# 3.11: every process-bigraph release that meets the floor below (1.0 and later) requires it; nothing installs on
+# 3.10, so uv cannot resolve or lock this project for it.
+requires-python = ">=3.11"
 authors = [{name = "Eran Agmon", email = "agmon.eran@gmail.com"}]
 classifiers = [
     "License :: OSI Approved :: MIT License",
@@ -18,6 +20,8 @@ classifiers = [
 dependencies = [
     "bigraph-schema>=0.0.60",
     "process-bigraph>=0.0.66",
+    # The package imports it itself (core.py: register_package_processes; composites: composite_generator).
+    "viva-superpowers",
     # KETCHUP's own stack. ipopt itself is a compiled solver — install it via
     # conda (conda-forge::ipopt) or `idaes get-extensions`; see README.
     "pyomo>=6.9",
